@@ -6,9 +6,9 @@ message: >-
   it relates to the v0.7.0 release.
 title: "TRACE: Triple-aligner Read Analysis for CRISPR Editing"
 abstract: >-
-  Robust quantification of CRISPR editing outcomes from amplicon and
-  whole-genome sequencing data using consensus alignment across BWA-MEM, BBMap
-  and minimap2.
+  Robust quantification of CRISPR editing outcomes from amplicon sequencing data
+  using consensus alignment across BWA-MEM, BBMap and minimap2, plus
+  editing-outcome calls from whole-genome sequencing of pooled libraries.
 type: software
 authors:
   # The sole author. Every commit in this repository is authored by Kevin Roy
