@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `CITATION.cff`, so the repository carries machine-readable citation metadata. Its `version` and
+  `commit` fields name the tagged commit `v8-nns-remap-20261031` (`4279260`) used for the published
+  whole-genome-sequencing analyses, not the `v0.7.0` release commit. No DOI is asserted, because none
+  exists yet.
+- README, *Citation*: a *Which version you have, and which version produced the published figures*
+  section. `4279260` is a strict ancestor of `v0.7.0`, and `trace_crispr/wgs/` is the identical git
+  tree object at both commits, so a `v0.7.0` install carries the analysis code unchanged. The section
+  also records that the in-tree `__version__` at `4279260` reads a stale `0.6.3`, and that `v0.7.0`
+  raised the Python floor to `>=3.10`.
+
+Documentation only. No module, test or packaging behaviour changes.
+
 ## [0.7.0] - 2026-11-05
 
 First release carrying the WGS modules (`trace_crispr.wgs`: bc1_consensus, sv_plasmid, donor_outcome, reconcile, local realignment, target-level calls) that magestic's `[wgs]` extra calls. Python 3.9 is dropped (`requires-python >=3.10`); 0.6.3 on PyPI predates all of this.

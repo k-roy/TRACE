@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: >-
+  If you use TRACE, please cite it using the metadata below. Cite the version you
+  actually ran. The version named here is the one used for the published
+  whole-genome-sequencing analyses; see the Citation section of README.md for how
+  it relates to the v0.7.0 release.
+title: "TRACE: Triple-aligner Read Analysis for CRISPR Editing"
+abstract: >-
+  Robust quantification of CRISPR editing outcomes from amplicon sequencing data
+  using consensus alignment across BWA-MEM, BBMap and minimap2, plus
+  editing-outcome calls from whole-genome sequencing of pooled libraries.
+type: software
+authors:
+  # The sole author. Every commit in this repository is authored by Kevin Roy
+  # (five committer identities, all the same person and the same address).
+  # TODO(ORCID): no ORCID is recorded anywhere in this repository, so none is
+  # asserted here rather than guessed. When one is available, add it to this
+  # author entry as:  orcid: "https://orcid.org/0000-0000-0000-0000"
+  - given-names: Kevin
+    family-names: Roy
+repository-code: "https://github.com/k-roy/TRACE"
+license: MIT
+# `version` and `commit` deliberately name the TAGGED COMMIT used for the
+# published analyses, not the v0.7.0 release, which points at a later commit
+# (e32c2af). "TRACE v0.7.0" would name a snapshot that was not the one run.
+# `4279260` is a strict ancestor of v0.7.0 and the trace_crispr/wgs subtree is
+# the identical git tree object at both commits (see README.md, Citation).
+# `date-released` is the date the tag was created (2026-10-31); the commit it
+# points at is dated 2026-10-30.
+version: v8-nns-remap-20261031
+commit: 427926016798672e9b7d66ee76eb84d491cb81a3
+date-released: 2026-10-31
+keywords:
+  - CRISPR
+  - genome editing
+  - amplicon sequencing
+  - whole-genome sequencing
+  - bioinformatics
+# TODO(DOI): there is no DOI for TRACE yet, so no `doi:` field is set. A
+# placeholder string would fail the Citation File Format schema, which is why the
+# field is absent rather than stubbed. Zenodo archives GitHub RELEASES, not tags,
+# and only releases published AFTER the GitHub-Zenodo integration is enabled for
+# this repository, so the integration must be switched on first. Once a release
+# has been archived, add the concept DOI here as:
+#   doi: 10.5281/zenodo.XXXXXXX
+# and update `version`, `commit` and `date-released` in the same commit that the
+# release tag points at.

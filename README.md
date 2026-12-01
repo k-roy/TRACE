@@ -389,6 +389,56 @@ If you use TRACE in your research, please cite:
 
 > Roy, K.R. et al. (2026). TRACE: Triple-aligner Read Analysis for CRISPR Editing. *In preparation.*
 
+Machine-readable metadata is in [`CITATION.cff`](CITATION.cff). **There is no DOI yet**, so until one
+exists, cite the repository together with the commit you ran.
+
+### Which version you have, and which version produced the published figures
+
+The whole-genome-sequencing analyses were run from commit
+[`4279260`](https://github.com/k-roy/TRACE/commit/427926016798672e9b7d66ee76eb84d491cb81a3), which carries
+the tag [`v8-nns-remap-20261031`](https://github.com/k-roy/TRACE/releases/tag/v8-nns-remap-20261031).
+That is **not** the commit the `v0.7.0` release points at (`e32c2af`), so citing "TRACE v0.7.0" would name
+a different snapshot of the code from the one that was run.
+
+**`4279260` is a strict ancestor of `v0.7.0`** — four commits behind it on the same line of development,
+not a descendant and not on a divergent branch:
+
+```bash
+$ git merge-base --is-ancestor 4279260 v0.7.0 && echo "ancestor"
+ancestor
+$ git rev-list --left-right --count 4279260...v0.7.0
+0	4
+```
+
+**If you install `v0.7.0`, you have the analysis code unchanged.** None of the four intervening commits
+touches the WGS modules. `trace_crispr/wgs/` — the subtree the MAGESTIC whole-genome entry point imports —
+is the identical git tree object at both commits:
+
+```bash
+$ git rev-parse 4279260:trace_crispr/wgs   # 9e409bc2fdcded3e780edf0ed6ff1ade22d14752
+$ git rev-parse v0.7.0:trace_crispr/wgs    # 9e409bc2fdcded3e780edf0ed6ff1ade22d14752
+```
+
+Across the whole importable package, the only source change in that interval is the version string:
+
+```bash
+$ git diff 4279260 v0.7.0 -- trace_crispr/
+# trace_crispr/__init__.py:  __version__ = "0.6.3"  ->  "0.7.0"
+```
+
+The other files the interval touches are `.github/workflows/ci.yml`, `CHANGELOG.md`,
+`tests/wgs/test_local_realign.py` (a test added, no module changed) and `pyproject.toml`.
+
+Two things are worth stating plainly:
+
+- **At `4279260` the package reports `__version__ = "0.6.3"`.** That is a stale in-tree version string,
+  not the PyPI release `trace-crispr 0.6.3`, which predates the WGS modules entirely. Installing `0.6.3`
+  from PyPI does **not** give you this code.
+- **`v0.7.0` raised the Python floor** from `>=3.9` to `>=3.10` in `pyproject.toml`, along with the
+  matching `black` and `mypy` target versions. The package source is unchanged, so a `v0.7.0` install
+  carries the same analysis code, but the declared interpreter range differs from the one in force when
+  the analyses were run.
+
 ## Author
 
 Kevin R. Roy (kevinrjroy@gmail.com)
